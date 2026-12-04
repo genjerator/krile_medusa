@@ -461,10 +461,10 @@ const SeoPage = () => {
           <div>
             <Text size="small" weight="plus" className="mb-2">{t("seo.section.ai")}</Text>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <Kpi label={t("seo.kpi.aiClicks")} value={fmt.n(k.ai.sessions)} delta={d?.ai?.sessions} />
-              <Kpi label={t("seo.kpi.chatgptClicks")} value={fmt.n(k.chatgpt.sessions)} delta={d?.chatgpt?.sessions} />
-              <Kpi label={t("seo.kpi.googleClicks")} value={fmt.n(k.gsc.clicks)} delta={d?.gsc?.clicks} />
-              <Kpi label={t("seo.kpi.googleImpressions")} value={fmt.n(k.gsc.impressions)} delta={d?.gsc?.impressions} />
+              <Kpi label={t("seo.kpi.aiClicks")} value={fmt.n(k.ai?.sessions ?? 0)} delta={d?.ai?.sessions} />
+              <Kpi label={t("seo.kpi.chatgptClicks")} value={fmt.n(k.chatgpt?.sessions ?? 0)} delta={d?.chatgpt?.sessions} />
+              <Kpi label={t("seo.kpi.googleClicks")} value={fmt.n(k.gsc?.clicks ?? 0)} delta={d?.gsc?.clicks} />
+              <Kpi label={t("seo.kpi.googleImpressions")} value={fmt.n(k.gsc?.impressions ?? 0)} delta={d?.gsc?.impressions} />
             </div>
           </div>
 

@@ -50,6 +50,14 @@ export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) 
       clicks: pctDelta(kpis.bing.clicks, prevKpis.bing.clicks),
       impressions: pctDelta(kpis.bing.impressions, prevKpis.bing.impressions),
     },
+    ai: {
+      sessions: pctDelta(kpis.ai.sessions, prevKpis.ai.sessions),
+      users: pctDelta(kpis.ai.users, prevKpis.ai.users),
+    },
+    chatgpt: {
+      sessions: pctDelta(kpis.chatgpt.sessions, prevKpis.chatgpt.sessions),
+      users: pctDelta(kpis.chatgpt.users, prevKpis.chatgpt.users),
+    },
   }
 
   // Daily series for the trend chart.
@@ -63,10 +71,14 @@ export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) 
         gsc_impressions: 0,
         bing_clicks: 0,
         bing_impressions: 0,
+        chatgpt_sessions: 0,
+        ai_sessions: 0,
       })
     }
     const d = byDate.get(r.date)
     if (r.source === "ga4" && r.metric_type === "users") d.ga4_users = r.value
+    if (r.source === "ga4" && r.metric_type === "chatgpt_sessions") d.chatgpt_sessions = r.value
+    if (r.source === "ga4" && r.metric_type === "ai_sessions") d.ai_sessions = r.value
     if (r.source === "gsc" && r.metric_type === "clicks") d.gsc_clicks = r.value
     if (r.source === "gsc" && r.metric_type === "impressions") d.gsc_impressions = r.value
     if (r.source === "bing" && r.metric_type === "clicks") d.bing_clicks = r.value

@@ -3,7 +3,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { SEO_METRICS_MODULE } from "../../modules/seoMetrics"
 import { SEO_BRANDS, getSeoBrand, type SeoBrandConfig } from "./brands"
 import { hasGoogleCreds } from "./google-auth"
-import { fetchGa4Daily } from "./ga4"
+import { fetchGa4Daily, fetchGa4AiReferralDaily } from "./ga4"
 import { fetchGscDailyMetrics, fetchGscQueries, fetchGscPages } from "./gsc"
 import { fetchBingDailyMetrics, fetchBingQueries, fetchBingPages } from "./bing"
 
@@ -90,7 +90,11 @@ export async function runSeoIngestion(
     if (hasGoogleCreds() && brand.ga4_property_id) {
       try {
         const rows = await fetchGa4Daily(brand.ga4_property_id, startDate, endDate)
-        await replaceMetrics(brand.key, "ga4", rows)
+        // AI-referral sessions/users (combined + ChatGPT subset) — same ga4
+        // source, so they share the single delete-then-insert below (keeps the
+        // upsert idempotent).
+        const ai = await fetchGa4AiReferralDaily(brand.ga4_property_id, startDate, endDate)
+        await replaceMetrics(brand.key, "ga4", [...rows, ...ai])
         results.push({ brand: brand.key, source: "ga4", ok: true })
       } catch (e: any) {
         logger.warn(`[seo-ingest] GA4 ${brand.key}: ${e.message}`)

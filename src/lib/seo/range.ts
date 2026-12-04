@@ -126,6 +126,14 @@ export function aggregateKpis(
       new_users: sum("ga4", "new_users"),
       sessions: sum("ga4", "sessions"),
     },
+    ai: {
+      sessions: sum("ga4", "ai_sessions"),
+      users: sum("ga4", "ai_users"),
+    },
+    chatgpt: {
+      sessions: sum("ga4", "chatgpt_sessions"),
+      users: sum("ga4", "chatgpt_users"),
+    },
     gsc: {
       clicks: gscClicks,
       impressions: gscImpr,
