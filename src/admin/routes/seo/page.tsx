@@ -22,6 +22,8 @@ type Kpis = {
   ga4: { users: number; new_users: number; sessions: number }
   gsc: { clicks: number; impressions: number; ctr: number; position: number | null }
   bing: { clicks: number; impressions: number }
+  ai: { sessions: number; users: number }
+  chatgpt: { sessions: number; users: number }
 }
 type Overview = {
   brand: string
@@ -36,6 +38,8 @@ type Overview = {
     gsc_impressions: number
     bing_clicks: number
     bing_impressions: number
+    chatgpt_sessions: number
+    ai_sessions: number
   }[]
 }
 // Chart point: the API series plus derived Google+Bing totals and the cookie
@@ -255,6 +259,8 @@ const SeoPage = () => {
     bing_clicks: false,
     bing_impressions: false,
     ga4_users: true,
+    ai_sessions: true,
+    chatgpt_sessions: true,
     cookie_shown: true,
   })
 
@@ -342,6 +348,8 @@ const SeoPage = () => {
           gsc_impressions: 0,
           bing_clicks: 0,
           bing_impressions: 0,
+          chatgpt_sessions: 0,
+          ai_sessions: 0,
           total_clicks: 0,
           total_impressions: 0,
           cookie_shown: 0,
@@ -357,6 +365,8 @@ const SeoPage = () => {
       p.gsc_impressions = s.gsc_impressions
       p.bing_clicks = s.bing_clicks
       p.bing_impressions = s.bing_impressions
+      p.chatgpt_sessions = s.chatgpt_sessions ?? 0
+      p.ai_sessions = s.ai_sessions ?? 0
       p.total_clicks = (s.gsc_clicks ?? 0) + (s.bing_clicks ?? 0)
       p.total_impressions = (s.gsc_impressions ?? 0) + (s.bing_impressions ?? 0)
     }
@@ -379,6 +389,8 @@ const SeoPage = () => {
     { key: "bing_clicks", color: "#16a34a", label: t("seo.legend.bingClicks"), axis: "left" },
     { key: "bing_impressions", color: "#22c55e", label: t("seo.legend.bingImpressions"), axis: "right" },
     { key: "ga4_users", color: "#f59e0b", label: t("seo.legend.ga4Users"), axis: "left" },
+    { key: "ai_sessions", color: "#6366f1", label: t("seo.legend.aiSessions"), axis: "left" },
+    { key: "chatgpt_sessions", color: "#10a37f", label: t("seo.legend.chatgptSessions"), axis: "left" },
     { key: "cookie_shown", color: "#db2777", label: t("seo.legend.bannerShown"), axis: "left" },
   ]
   const shownLines = allLines.filter((l) => visibleLines[l.key as string])
@@ -441,6 +453,18 @@ const SeoPage = () => {
               <Kpi label={t("seo.kpi.users")} value={fmt.n(k.ga4.users)} delta={d?.ga4.users} />
               <Kpi label={t("seo.kpi.newUsers")} value={fmt.n(k.ga4.new_users)} delta={d?.ga4.new_users} />
               <Kpi label={t("seo.kpi.sessions")} value={fmt.n(k.ga4.sessions)} delta={d?.ga4.sessions} />
+            </div>
+          </div>
+
+          {/* AI referrals (all assistants, with ChatGPT broken out + Google
+              Search clicks/impressions for side-by-side comparison) */}
+          <div>
+            <Text size="small" weight="plus" className="mb-2">{t("seo.section.ai")}</Text>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <Kpi label={t("seo.kpi.aiClicks")} value={fmt.n(k.ai.sessions)} delta={d?.ai?.sessions} />
+              <Kpi label={t("seo.kpi.chatgptClicks")} value={fmt.n(k.chatgpt.sessions)} delta={d?.chatgpt?.sessions} />
+              <Kpi label={t("seo.kpi.googleClicks")} value={fmt.n(k.gsc.clicks)} delta={d?.gsc?.clicks} />
+              <Kpi label={t("seo.kpi.googleImpressions")} value={fmt.n(k.gsc.impressions)} delta={d?.gsc?.impressions} />
             </div>
           </div>
 

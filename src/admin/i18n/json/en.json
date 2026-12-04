@@ -8,7 +8,7 @@
     "brand": "Brand",
     "loading": "Loading…",
     "range": { "d7": "7 days", "d28": "28 days", "d90": "90 days" },
-    "section": { "gsc": "Search Console", "ga4": "Google Analytics 4", "bing": "Bing" },
+    "section": { "gsc": "Search Console", "ga4": "Google Analytics 4", "bing": "Bing", "chatgpt": "ChatGPT (AI referrals)", "ai": "AI referrals (all assistants)" },
     "kpi": {
       "clicks": "Clicks",
       "impressions": "Impressions",
@@ -16,7 +16,12 @@
       "position": "Avg. position",
       "users": "Users",
       "newUsers": "New users",
-      "sessions": "Sessions"
+      "sessions": "Sessions",
+      "chatgpt": "ChatGPT sessions",
+      "aiClicks": "AI clicks",
+      "chatgptClicks": "ChatGPT clicks",
+      "googleClicks": "Google clicks",
+      "googleImpressions": "Google impressions"
     },
     "trend": "Trend",
     "axis": { "clicks": "Clicks", "impressions": "Impressions" },
@@ -28,7 +33,9 @@
       "totalClicks": "Total clicks",
       "totalImpressions": "Total impressions",
       "ga4Users": "GA4 users",
-      "bannerShown": "Banner shown"
+      "bannerShown": "Banner shown",
+      "chatgptSessions": "ChatGPT sessions",
+      "aiSessions": "AI referrals (all)"
     },
     "tab": { "products": "Products (revenue)", "queries": "Queries", "pages": "Pages" },
     "source": { "google": "Google", "bing": "Bing" },

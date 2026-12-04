@@ -8,7 +8,7 @@
     "brand": "Marke",
     "loading": "Lädt…",
     "range": { "d7": "7 Tage", "d28": "28 Tage", "d90": "90 Tage" },
-    "section": { "gsc": "Search Console", "ga4": "Google Analytics 4", "bing": "Bing" },
+    "section": { "gsc": "Search Console", "ga4": "Google Analytics 4", "bing": "Bing", "chatgpt": "ChatGPT (KI-Empfehlungen)", "ai": "KI-Empfehlungen (alle Assistenten)" },
     "kpi": {
       "clicks": "Klicks",
       "impressions": "Impressionen",
@@ -16,7 +16,12 @@
       "position": "Ø Position",
       "users": "Nutzer",
       "newUsers": "Neue Nutzer",
-      "sessions": "Sitzungen"
+      "sessions": "Sitzungen",
+      "chatgpt": "ChatGPT Sitzungen",
+      "aiClicks": "KI Klicks",
+      "chatgptClicks": "ChatGPT Klicks",
+      "googleClicks": "Google Klicks",
+      "googleImpressions": "Google Impressionen"
     },
     "trend": "Verlauf",
     "axis": { "clicks": "Klicks", "impressions": "Impressionen" },
@@ -28,7 +33,9 @@
       "totalClicks": "Klicks gesamt",
       "totalImpressions": "Impressionen gesamt",
       "ga4Users": "GA4 Nutzer",
-      "bannerShown": "Banner angezeigt"
+      "bannerShown": "Banner angezeigt",
+      "chatgptSessions": "ChatGPT Sitzungen",
+      "aiSessions": "KI-Empfehlungen (gesamt)"
     },
     "tab": { "products": "Produkte (Umsatz)", "queries": "Suchbegriffe", "pages": "Seiten" },
     "source": { "google": "Google", "bing": "Bing" },
